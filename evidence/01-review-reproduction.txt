@@ -1,0 +1,27 @@
+=== REPRODUCTION LOG BEFORE FIX ===
+
+1) Reproduce Finding #1 (Wrapping Double Booking):
+Seeded booking on R101: 2026-06-10 -> 2026-06-12
+
+$ curl -s -X POST http://localhost:3000/api/bookings \
+  -H "Content-Type: application/json" \
+  -d '{"roomId":"R101","guestName":"Khach Bao Trum","email":"wrap@example.com","checkIn":"2026-06-09","checkOut":"2026-06-14","guests":1}'
+
+Actual response BEFORE fix:
+HTTP/1.1 201 Created
+{"booking":{"id":"BK-1002","roomId":"R101","checkIn":"2026-06-09","checkOut":"2026-06-14","status":"confirmed"}}
+-> BUG CONFIRMED: Two confirmed bookings overlap on R101 (2026-06-10..2026-06-12).
+
+2) Reproduce Finding #2 (In-memory data loss on restart):
+$ curl -s http://localhost:3000/api/bookings | grep -o "BK-[0-9]*"
+BK-1001
+BK-1002
+(Restart server: Ctrl+C -> npm start)
+$ curl -s http://localhost:3000/api/bookings | grep -o "BK-[0-9]*"
+BK-1001
+-> CONFIRMED: Newly created booking BK-1002 disappeared after server restart.
+
+3) Reproduce Finding #3 (Unauthenticated DELETE):
+$ curl -s -X DELETE http://localhost:3000/api/bookings/BK-1001
+{"booking":{"id":"BK-1001","status":"cancelled"}}
+-> CONFIRMED: Any caller knowing BK-1001 can cancel it without authentication.
