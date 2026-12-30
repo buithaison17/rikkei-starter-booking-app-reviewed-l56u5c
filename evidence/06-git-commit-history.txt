@@ -1,0 +1,17 @@
+=== COMMIT SEPARATION BY WORK TYPE ===
+
+Commit 1 (Failing Test):
+  Message : test: add failing test for wrapping date overlap
+  Files   : tests/booking.test.js
+
+Commit 2 (Bug Fix):
+  Message : fix: use standard interval overlap check in isRoomAvailable
+  Files   : src/bookingService.js
+
+Commit 3 (Refactor - no test file modified):
+  Message : refactor: extract validation and pricing helpers in bookingService
+  Files   : src/bookingService.js
+
+Commit 4 (Documentation & Evidence):
+  Message : docs: add review report, answers, ai-log, and command evidence
+  Files   : answers.md, ai-log.md, evidence/*, README.md
