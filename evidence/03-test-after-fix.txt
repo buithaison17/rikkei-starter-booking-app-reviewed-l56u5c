@@ -1,0 +1,36 @@
+$ npm test
+
+> starter-booking-app@1.0.0 test
+> node --test tests/booking.test.js
+
+TAP version 13
+# Subtest: lists all available rooms with metadata
+ok 1 - lists all available rooms with metadata
+# Subtest: creates a valid booking and calculates total price for short stay
+ok 2 - creates a valid booking and calculates total price for short stay
+# Subtest: applies 10% long-stay discount for 5 or more nights
+ok 3 - applies 10% long-stay discount for 5 or more nights
+# Subtest: allows back-to-back bookings on checkout day
+ok 4 - allows back-to-back bookings on checkout day
+# Subtest: rejects booking with partial date overlap
+ok 5 - rejects booking with partial date overlap
+# Subtest: rejects booking that completely wraps an existing booking
+ok 6 - rejects booking that completely wraps an existing booking
+# Subtest: allows rebooking after previous booking is cancelled
+ok 7 - allows rebooking after previous booking is cancelled
+# Subtest: rejects empty guest name or invalid email
+ok 8 - rejects empty guest name or invalid email
+# Subtest: rejects overly long guest name (> 100 characters)
+ok 9 - rejects overly long guest name (> 100 characters)
+# Subtest: rejects non-existent calendar dates such as 2026-02-30
+ok 10 - rejects non-existent calendar dates such as 2026-02-30
+# Subtest: rejects check-out date on or before check-in date
+ok 11 - rejects check-out date on or before check-in date
+# Subtest: rejects guest count exceeding room capacity or unknown room
+ok 12 - rejects guest count exceeding room capacity or unknown room
+# Subtest: cancels an existing booking and rejects cancelling twice
+ok 13 - cancels an existing booking and rejects cancelling twice
+1..13
+# tests 13
+# pass 13
+# fail 0
