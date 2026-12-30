@@ -1,0 +1,17 @@
+{
+  "name": "starter-booking-app",
+  "version": "1.0.0",
+  "description": "Room booking app reviewed, bug-fixed, and refactored for S13 Ex13",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test tests/booking.test.js"
+  },
+  "keywords": [
+    "booking",
+    "nodejs",
+    "testing",
+    "refactoring"
+  ],
+  "license": "MIT"
+}
