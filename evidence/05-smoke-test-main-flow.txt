@@ -1,0 +1,27 @@
+=== MAIN FLOW SMOKE TEST AFTER REFACTOR ===
+
+$ npm start
+Booking App đang chạy tại http://localhost:3000
+
+1) Load room list:
+$ curl -s http://localhost:3000/api/rooms
+{"rooms":[{"id":"R101","name":"Standard Single","pricePerNight":500000,"maxGuests":1},...]}
+
+2) Verify wrapping overlap is now rejected (409 Conflict):
+$ curl -s -i -X POST http://localhost:3000/api/bookings \
+  -H "Content-Type: application/json" \
+  -d '{"roomId":"R101","guestName":"Khach Bao Trum","email":"wrap@example.com","checkIn":"2026-06-09","checkOut":"2026-06-14","guests":1}'
+HTTP/1.1 409 Conflict
+{"error":"Phòng đã được đặt trong khoảng thời gian này","code":"ROOM_UNAVAILABLE"}
+
+3) Create valid 5-night booking on R102 (10% discount applied):
+$ curl -s -i -X POST http://localhost:3000/api/bookings \
+  -H "Content-Type: application/json" \
+  -d '{"roomId":"R102","guestName":"Trần Minh Tuấn","email":"tuan@example.com","checkIn":"2026-07-01","checkOut":"2026-07-06","guests":2}'
+HTTP/1.1 201 Created
+{"booking":{"id":"BK-1002","roomId":"R102","roomName":"Deluxe Double","nights":5,"subtotal":4250000,"discount":425000,"totalPrice":3825000,"status":"confirmed"}}
+
+4) Cancel created booking:
+$ curl -s -i -X DELETE http://localhost:3000/api/bookings/BK-1002
+HTTP/1.1 200 OK
+{"booking":{"id":"BK-1002","status":"cancelled"}}
